@@ -1,0 +1,124 @@
+<template>
+    <lightning-card title="Lead Information" icon-name="standard:lead">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={lead}>
+                
+                <!-- View Mode -->
+                <template if:false={isEditing}>
+
+                    <div class="slds-grid slds-wrap">
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Name</strong></p>
+                            <p>{lead.Name}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Company</strong></p>
+                            <p>{lead.Company}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Email</strong></p>
+                            <p>{displayEmail}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Phone</strong></p>
+                            <p>{displayPhone}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Status</strong></p>
+                            <p>{lead.Status}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Lead Source</strong></p>
+                            <p>{displayLeadSource}</p>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_small">
+                            <p><strong>Industry</strong></p>
+                            <p>{displayIndustry}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Edit"
+                            variant="brand"
+                            onclick={handleEdit}>
+                        </lightning-button>
+                    </div>
+
+                </template>
+
+                <!-- Edit Mode -->
+                <template if:true={isEditing}>
+
+                    <lightning-input
+                        label="Email"
+                        type="email"
+                        value={email}
+                        onchange={handleEmailChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        label="Phone"
+                        type="tel"
+                        value={phone}
+                        onchange={handlePhoneChange}>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Status"
+                        value={status}
+                        options={statusOptions}
+                        onchange={handleStatusChange}>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        label="Lead Source"
+                        value={leadSource}
+                        options={leadSourceOptions}
+                        onchange={handleLeadSourceChange}>
+                    </lightning-combobox>
+
+                    <div class="slds-m-top_medium">
+
+                        <lightning-button
+                            label="Save"
+                            variant="brand"
+                            onclick={handleSave}
+                            disabled={isLoading}>
+                        </lightning-button>
+
+                        <lightning-button
+                            label="Cancel"
+                            variant="neutral"
+                            onclick={handleCancel}
+                            disabled={isLoading}
+                            class="slds-m-left_small">
+                        </lightning-button>
+
+                    </div>
+
+                </template>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
