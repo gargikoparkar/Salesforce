@@ -4,7 +4,7 @@ public with sharing class LeadInformationController {
     public static Lead getLeadDetails(Id recordId) {
 
         return [
-            SELECT Id, Name, Company, Email, Phone,
+            SELECT Id, Name, FirstName, Company, Email, Phone,
                    Status, LeadSource, Industry
             FROM Lead
             WHERE Id = :recordId
@@ -18,7 +18,7 @@ public with sharing class LeadInformationController {
         update leadRecord;
 
         return [
-            SELECT Id, Name, Company, Email, Phone,
+            SELECT Id, Name, FirstName, Company, Email, Phone,
                    Status, LeadSource, Industry
             FROM Lead
             WHERE Id = :leadRecord.Id
