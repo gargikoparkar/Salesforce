@@ -1,0 +1,19 @@
+.field-container {
+    padding: 12px;
+}
+
+.field-label {
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.field-value {
+    font-size: 14px;
+    color: #181818;
+}
+
+lightning-combobox,
+lightning-input {
+    margin-bottom: 12px;
+}
